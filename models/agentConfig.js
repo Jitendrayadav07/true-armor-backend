@@ -13,7 +13,6 @@ const AgentConfig = sequelize.define(
         },
         name: {
           type: DataTypes.STRING,
-          unique: true,
           allowNull: false,
         },
       },

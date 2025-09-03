@@ -19,9 +19,13 @@ const Agent = sequelize.define(
           type: DataTypes.STRING,
           allowNull: true,
         },
-        url: {
+        model: {
+          type: DataTypes.STRING,
+          allowNull: false,
+        },
+        instructions: {
           type: DataTypes.TEXT,
-          allowNull: true,
+          allowNull: false,
         },
         agent_config_type_id: {
           type: DataTypes.INTEGER,

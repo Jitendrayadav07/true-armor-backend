@@ -11,17 +11,37 @@ const OpenAiConfigMetaData = sequelize.define(
           autoIncrement: true,
           allowNull: false,
         },
+        agent_id: {
+          type: DataTypes.INTEGER,
+          allowNull: false,
+          references: {
+            model: "agent",
+            key: "id",
+          },
+        },
+        assistant_id: {
+          type: DataTypes.STRING,
+          allowNull: true,
+        },
         secret_key: {
           type: DataTypes.STRING,
-          allowNull: false,
+          allowNull: true,
         },
         access_key: {
           type: DataTypes.STRING,
           allowNull: true,
         },
-        response_format_id: {
-          type: DataTypes.INTEGER,
-          allowNull: false,
+        response_format: {
+          type: DataTypes.STRING,
+          allowNull: true,
+        },
+        headers: {
+          type: DataTypes.JSON,
+          allowNull: true,
+        },
+        url: {
+          type: DataTypes.STRING,
+          allowNull: true,
         },
       },
       {

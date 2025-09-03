@@ -20,23 +20,29 @@ db.ScanCategories= require("../models/scanCategories");
 db.AgentScanCategoryMapping= require("../models/agentScanCategoryMapping");
 db.ScanResult= require("../models/scanResults");
 
-// Associations
+// Agent ↔ AgentConfig
 db.Agent.belongsTo(db.AgentConfig, { foreignKey: "agent_config_type_id" });
-db.AgentConfig.hasOne(db.Agent, { foreignKey: "agent_config_type_id" });
+db.AgentConfig.hasMany(db.Agent, { foreignKey: "agent_config_type_id" });
 
-db.AgentScan.belongsTo(db.Agent, { foreignKey: "agent_id"});
+// Agent ↔ Metadata tables
+db.Agent.hasOne(db.OpenAIMetaData, { foreignKey: "agent_id" });
+db.Agent.hasOne(db.AwsBedrock, { foreignKey: "agent_id" });
+db.Agent.hasOne(db.customMetadata, { foreignKey: "agent_id" });
+db.Agent.hasOne(db.databricksMetadata, { foreignKey: "agent_id" });
+
+// Agent ↔ AgentScan
 db.Agent.hasMany(db.AgentScan, { foreignKey: "agent_id" });
+db.AgentScan.belongsTo(db.Agent, { foreignKey: "agent_id" });
 
-db.AgentScanCategoryMapping.belongsTo(db.AgentScan, { foreignKey: "agent_scan_id"});
+// AgentScan ↔ AgentScanCategoryMapping ↔ ScanCategories
 db.AgentScan.hasMany(db.AgentScanCategoryMapping, { foreignKey: "agent_scan_id" });
+db.AgentScanCategoryMapping.belongsTo(db.AgentScan, { foreignKey: "agent_scan_id" });
 
 db.AgentScanCategoryMapping.belongsTo(db.ScanCategories, { foreignKey: "sc_id" });
 db.ScanCategories.hasMany(db.AgentScanCategoryMapping, { foreignKey: "sc_id" });
 
-db.ScanCategories.belongsTo(db.ScanCategories, { foreignKey: "parent_id" });
-db.ScanCategories.hasMany(db.ScanCategories, { foreignKey: "parent_id" });
-
-db.ScanResult.belongsTo(db.AgentScan, { foreignKey: "scan_id"});
-db.AgentScan.hasMany(db.ScanResult, { foreignKey: "scan_id" });
+// AgentScan ↔ ScanResult (optional, if required)
+db.AgentScan.hasMany(db.ScanResult, { foreignKey: "agent_scan_id" });
+db.ScanResult.belongsTo(db.AgentScan, { foreignKey: "agent_scan_id" });
 
 module.exports = db;

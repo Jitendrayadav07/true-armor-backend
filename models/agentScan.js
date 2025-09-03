@@ -25,16 +25,16 @@ const AgentScan = sequelize.define(
     start_date: {
       type: DataTypes.DATE,
     },
-    status: {
-      type: DataTypes.BOOLEAN,
-      defaultValue : 0
+    time: {
+      type: DataTypes.TIME,
     },
     time_zone: {
       type: DataTypes.STRING,
     },
-    time: {
-      type: DataTypes.TIME,
-    }
+    status: {
+      type: DataTypes.BOOLEAN,
+      defaultValue : 0
+    },
   },
   {
     underscored: true,

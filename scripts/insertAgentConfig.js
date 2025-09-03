@@ -2,10 +2,10 @@ const { sequelize } = require("../config/db");
 const AgentConfig = require("../models/agentConfig");
 
 const agentConfig = [
-  { name: "OpenAI" },
-  { name: "AWS Bedrock" },
-  { name: "Custom" },
-  { name: "DataBricks"}
+  { name: "openai" },
+  { name: "aws_bedrock" },
+  { name: "custom" },
+  { name: "databricks"}
 ];
 
 const insertAgentConfig = async () => {
