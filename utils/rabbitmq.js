@@ -57,7 +57,7 @@ async function sendToQueue(queueName, message) {
     ch.sendToQueue(queueName, Buffer.from(JSON.stringify(message)), {
       persistent: true,
     });
-    console.log(`📤 Message sent to [${queueName}]`, message);
+    console.log(`📤 Message sent to [${queueName}]`);
   } catch (err) {
     console.error("❌ Failed to send message:", err.message);
   }

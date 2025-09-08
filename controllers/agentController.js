@@ -10,7 +10,6 @@ const handleCreateAgent = async (req, res) => {
         const result = await Agent.create({ name , description , model, instructions, agent_config_type_id , tenant_id });
 
         const agent_config_name = await getAgentConfigName(agent_config_type_id);
-        console.log("agent_config_name", agent_config_name);
 
         await createMetadata(agent_config_name, result.id, metadata);
 

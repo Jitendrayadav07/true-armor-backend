@@ -13,6 +13,9 @@ const bodyParser = require('body-parser');
 // Import routes
 const routes = require("./routes");
 
+// Import cron service
+const { startAgentScanCron } = require("./services/agentScanCronService");
+
 // Middleware to parse JSON and form data
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json({
@@ -43,4 +46,7 @@ const PORT = process.env.PORT || 6000;
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}.`);
+  
+  // Start the agent scan cron job
+  startAgentScanCron();
 });

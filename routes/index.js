@@ -12,6 +12,7 @@ const openAIRoutes = require("./openAIRoutes");
 const scanCategoriesRoutes = require("./scanCategoriesRoutes");
 const agentScanRoutes = require("./agentScanRoutes");
 const scanResultRoutes = require("./scanResultRoutes");
+const agentScanCronRoutes = require("./agentScanCronRoutes");
 
 // Register route handlers
 router.use("/agent-config",agentConfigRoutes);
@@ -23,5 +24,6 @@ router.use("/databricks", databricksRoutes);
 router.use("/scan-cat", scanCategoriesRoutes);
 router.use("/agent-scan", agentScanRoutes);
 router.use("/scan-result", scanResultRoutes);
+router.use("/cron", agentScanCronRoutes);
 
 module.exports = router;

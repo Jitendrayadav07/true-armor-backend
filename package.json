@@ -21,7 +21,9 @@
     "express": "^5.1.0",
     "express-form-data": "^3.0.1",
     "joi": "^18.0.1",
+    "moment-timezone": "^0.5.45",
     "mysql2": "^3.14.4",
+    "node-cron": "^4.2.1",
     "os": "^0.1.2",
     "sequelize": "^6.37.7",
     "sequelize-cli": "^6.6.3"
