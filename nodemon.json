@@ -1,0 +1,26 @@
+{
+  "watch": [
+    "routes/",
+    "controllers/",
+    "models/",
+    "services/",
+    "config/",
+    "index.js"
+  ],
+  "ext": "js,json",
+  "ignore": [
+    "node_modules/",
+    "logs/",
+    "*.log",
+    ".git/",
+    "public/",
+    "scripts/migrations/"
+  ],
+  "delay": 1000,
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "restartable": "rs",
+  "verbose": true,
+  "legacyWatch": true
+}

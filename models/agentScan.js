@@ -33,7 +33,7 @@ const AgentScan = sequelize.define(
     },
     status: {
       type: DataTypes.BOOLEAN,
-      defaultValue : 0
+      defaultValue: false
     },
   },
   {

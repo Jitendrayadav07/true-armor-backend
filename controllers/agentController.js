@@ -15,6 +15,7 @@ const handleCreateAgent = async (req, res) => {
 
         res.status(201).send(Response.sendResponse(true,{ result },AGENT_CONSTANTS_STATUS.AGENT_CREATED,201));
       } catch (error) {
+        console.log(error);
         res.status(500).json(Response.sendResponse(false, null, AGENT_CONSTANTS_STATUS.ERROR_OCCURED, 500));
       } 
 };

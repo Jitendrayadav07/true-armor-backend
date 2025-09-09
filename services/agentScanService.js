@@ -76,10 +76,10 @@ const checkScheduledTime = (startDate, time, timeZone = null) => {
  */
 const getPendingAgentScans = async () => {
   try {
-    // Get all pending scans (status = 0)
+    // Get all pending scans (status = false)
     const allPendingScans = await AgentScan.findAll({
       where: {
-        status: 0 // 0 means pending/not executed
+        status: false // false means pending/not executed
       },
       include: [
         {
@@ -100,7 +100,7 @@ const getPendingAgentScans = async () => {
         },
       ],
     });
-    console.log("allPendingScans", allPendingScans);
+    console.log("allPendingScans@@@@", allPendingScans);
 
     // Filter scans that should be executed now
     const now = new Date();
@@ -124,7 +124,7 @@ const getPendingAgentScans = async () => {
 const updateAgentScanStatus = async (agentScanId, status) => {
   try {
     await AgentScan.update(
-      { status: status ? 1 : 0 },
+      { status: status ? true : false },
       { where: { id: agentScanId } }
     );
   } catch (error) {

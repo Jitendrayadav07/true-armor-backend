@@ -14,6 +14,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@supabase/supabase-js": "^2.57.2",
     "amqplib": "^0.10.9",
     "body-parser": "^2.2.0",
     "cors": "^2.8.5",
@@ -25,7 +26,11 @@
     "mysql2": "^3.14.4",
     "node-cron": "^4.2.1",
     "os": "^0.1.2",
+    "pg": "^8.16.3",
+    "pg-hstore": "^2.3.4",
     "sequelize": "^6.37.7",
-    "sequelize-cli": "^6.6.3"
+    "sequelize-cli": "^6.6.3",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
   }
 }
